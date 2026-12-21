@@ -108,6 +108,52 @@ export const CE_LEGACY_ALIASES: Record<string, CeAssetKey> = {
   'onboard-wealth-crown': 'badge-sovereign-crest',
 };
 
+export const CE_SPACE_ASSETS = {
+  'island-ce': '/assets/ui/islands/island-ce.webp',
+  'island-drive': '/assets/ui/islands/island-drive.webp',
+  'island-jaguar': '/assets/ui/islands/island-jaguar.webp',
+  'island-lab': '/assets/ui/islands/island-lab.webp',
+  'space-command-desk': '/assets/ui/png/space/space-command-desk.png',
+  'space-milestone-compass': '/assets/ui/png/space/space-milestone-compass.png',
+  'space-treasury-citadel': '/assets/ui/png/space/space-treasury-citadel.png',
+  'space-vault-monolith': '/assets/ui/png/space/space-vault-monolith.png',
+} as const;
+
+export const CE_JAGUAR_ASSETS = {
+  'fab-staff-pos-orb': '/assets/ui/nav/fab-staff-pos-orb.webp',
+  'fab-member-cart-orb': '/assets/ui/nav/fab-member-cart-orb.webp',
+  'sales-overview': '/assets/ui/nav/sales-overview.webp',
+  'delivery-scooter': '/assets/ui/nav/delivery-scooter.webp',
+  'vip-crown': '/assets/ui/nav/vip-crown.webp',
+  'pos-terminal': '/assets/ui/actions/pos-terminal.webp',
+  'qr-slip-scanner': '/assets/ui/actions/qr-slip-scanner.webp',
+  'history-9cats': '/assets/ui/actions/history-9cats.webp',
+  'expense-log': '/assets/ui/actions/expense-log.webp',
+  'telegram-dispatch': '/assets/ui/actions/telegram-dispatch.webp',
+  'export-csv': '/assets/ui/actions/export-csv.webp',
+  'data-refresh': '/assets/ui/actions/data-refresh.webp',
+  'sound-alert': '/assets/ui/actions/sound-alert.webp',
+  'return-10-bottles': '/assets/ui/actions/return-10-bottles.webp',
+  'stock-inventory': '/assets/ui/actions/stock-inventory.webp',
+  'jg01-brewing-pot': '/assets/ui/actions/jg01-brewing-pot.webp',
+  'shift-lock': '/assets/ui/actions/shift-lock.webp',
+  'formula-red-1l': '/assets/ui/categories/formula-red-1l.webp',
+  'formula-gold-1l': '/assets/ui/categories/formula-gold-1l.webp',
+  'herbal-signature-1l': '/assets/ui/categories/herbal-signature-1l.webp',
+  'fresh-palm-sugar': '/assets/ui/categories/fresh-palm-sugar.webp',
+  'combo-3bottles': '/assets/ui/categories/combo-3bottles.webp',
+  'late-night-promo': '/assets/ui/categories/late-night-promo.webp',
+  'craft-flower': '/assets/ui/categories/craft-flower.webp',
+  'jar-3g-bundle': '/assets/ui/categories/jar-3g-bundle.webp',
+  'safe-vault': '/assets/ui/wallets/safe-vault.webp',
+  'cash-drawer': '/assets/ui/wallets/cash-drawer.webp',
+  'promptpay-qr-mobile': '/assets/ui/wallets/promptpay-qr-mobile.webp',
+  'vip-crown-card': '/assets/ui/badges/vip-crown-card.webp',
+  'qr-verified-badge': '/assets/ui/badges/qr-verified-badge.webp',
+  'age-20plus-badge': '/assets/ui/badges/age-20plus-badge.webp',
+  'free-1bottle-voucher': '/assets/ui/badges/free-1bottle-voucher.webp',
+} as const;
+
 /**
  * Resolves either a canonical key ('cat-coffee-cup'), a legacy key ('nav-ai-violet'),
  * or an old versioned URL ('/assets/ui/png/v7/menu/nav-overview-cyan.png')
@@ -117,6 +163,12 @@ export function resolveCeAsset(keyOrPath: string): string {
   const cleaned = keyOrPath.split('/').pop()?.replace(/\.(png|jpg|jpeg|webp)$/i, '') ?? keyOrPath;
   if (cleaned in CE_CANONICAL_ASSETS) {
     return CE_CANONICAL_ASSETS[cleaned as CeAssetKey];
+  }
+  if (cleaned in CE_SPACE_ASSETS) {
+    return CE_SPACE_ASSETS[cleaned as keyof typeof CE_SPACE_ASSETS];
+  }
+  if (cleaned in CE_JAGUAR_ASSETS) {
+    return CE_JAGUAR_ASSETS[cleaned as keyof typeof CE_JAGUAR_ASSETS];
   }
   const aliased = CE_LEGACY_ALIASES[cleaned];
   if (aliased) {

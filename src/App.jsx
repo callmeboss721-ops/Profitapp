@@ -441,7 +441,7 @@ function CommandMenuSheet({ onClose, go, openQuickAdd, openBatchSlips, openProfi
             <PngIcon name="chevron-right" size={15} />
           </button>
           <button type="button" className="inset-row" onClick={openBatchSlips}>
-            <Menu26Icon name="act-scan-slip" size={34} />
+            <Menu26Icon name="qr-slip-scanner" size={34} />
             <span className="grow" style={{ fontWeight: 500 }}>สแกนสลิป</span>
             <PngIcon name="chevron-right" size={15} />
           </button>
