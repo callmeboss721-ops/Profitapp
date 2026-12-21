@@ -3,6 +3,7 @@ import { useStore } from '../lib/store';
 import { Sheet, PngIcon, CategoryIcon, useUi } from './ui';
 import { suggestCategoryId } from '../lib/autoRules';
 import { inferChannelFromWallet } from '../lib/channels';
+import { triggerGoldCelebration } from '../lib/ce-empire-v10-vfx-engine';
 
 /** Fast entry: amount → note (auto-categorized) → save. */
 export default function QuickAddSheet({ defaultType = 'expense', onClose, onFullForm, onOpenRules }) {
@@ -59,6 +60,7 @@ export default function QuickAddSheet({ defaultType = 'expense', onClose, onFull
         channel: inferChannelFromWallet(wallet),
       });
       toast(type === 'income' ? 'บันทึกรายรับแล้ว' : 'บันทึกรายจ่ายแล้ว');
+      if (type === 'income') triggerGoldCelebration(window.innerWidth / 2, window.innerHeight * 0.58, 64);
       onClose();
     } catch (err) {
       toast(err?.message || 'บันทึกไม่สำเร็จ');
