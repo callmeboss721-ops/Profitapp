@@ -1,0 +1,279 @@
+{
+  "brand": "JAGUAR SPK",
+  "version": "4.1.0-applied-clean",
+  "total_canonical_icons": 32,
+  "folders": [
+    "nav",
+    "actions",
+    "categories",
+    "wallets",
+    "badges",
+    "css"
+  ],
+  "icons": [
+    {
+      "id": "fab-staff-pos-orb",
+      "group": "nav",
+      "label_th": "POS ขาย (Center FAB พนักงาน)",
+      "tone": "emerald",
+      "zone": "staff",
+      "src": "/assets/ui/nav/fab-staff-pos-orb.webp"
+    },
+    {
+      "id": "fab-member-cart-orb",
+      "group": "nav",
+      "label_th": "ตะกร้าสินค้า (Center FAB ลูกค้า)",
+      "tone": "gold",
+      "zone": "member",
+      "src": "/assets/ui/nav/fab-member-cart-orb.webp"
+    },
+    {
+      "id": "sales-overview",
+      "group": "nav",
+      "label_th": "ภาพรวมยอดขาย",
+      "tone": "emerald",
+      "zone": "staff",
+      "src": "/assets/ui/nav/sales-overview.webp"
+    },
+    {
+      "id": "delivery-scooter",
+      "group": "nav",
+      "label_th": "ออเดอร์ & ส่งด่วน 24 ชม.",
+      "tone": "cyan",
+      "zone": "shared",
+      "src": "/assets/ui/nav/delivery-scooter.webp"
+    },
+    {
+      "id": "vip-crown",
+      "group": "nav",
+      "label_th": "สมาชิก VIP มงกุฎทอง",
+      "tone": "gold",
+      "zone": "shared",
+      "src": "/assets/ui/nav/vip-crown.webp"
+    },
+    {
+      "id": "pos-terminal",
+      "group": "actions",
+      "label_th": "เครื่องคิดเงิน POS",
+      "tone": "emerald",
+      "zone": "staff",
+      "src": "/assets/ui/actions/pos-terminal.webp"
+    },
+    {
+      "id": "qr-slip-scanner",
+      "group": "actions",
+      "label_th": "สแกนสลิป QR OCR",
+      "tone": "cyan",
+      "zone": "staff",
+      "src": "/assets/ui/actions/qr-slip-scanner.webp"
+    },
+    {
+      "id": "history-9cats",
+      "group": "actions",
+      "label_th": "ศูนย์รวมประวัติ 9 หมวด",
+      "tone": "cyan",
+      "zone": "staff",
+      "src": "/assets/ui/actions/history-9cats.webp"
+    },
+    {
+      "id": "expense-log",
+      "group": "actions",
+      "label_th": "ลงรายจ่าย",
+      "tone": "coral",
+      "zone": "staff",
+      "src": "/assets/ui/actions/expense-log.webp"
+    },
+    {
+      "id": "telegram-dispatch",
+      "group": "actions",
+      "label_th": "ส่งแจ้งเตือน Telegram",
+      "tone": "cyan",
+      "zone": "staff",
+      "src": "/assets/ui/actions/telegram-dispatch.webp"
+    },
+    {
+      "id": "export-csv",
+      "group": "actions",
+      "label_th": "ส่งออกไฟล์ CSV",
+      "tone": "cyan",
+      "zone": "staff",
+      "src": "/assets/ui/actions/export-csv.webp"
+    },
+    {
+      "id": "data-refresh",
+      "group": "actions",
+      "label_th": "รีเฟรชข้อมูล",
+      "tone": "emerald",
+      "zone": "shared",
+      "src": "/assets/ui/actions/data-refresh.webp"
+    },
+    {
+      "id": "sound-alert",
+      "group": "actions",
+      "label_th": "เสียงแจ้งเตือน",
+      "tone": "emerald",
+      "zone": "staff",
+      "src": "/assets/ui/actions/sound-alert.webp"
+    },
+    {
+      "id": "return-10-bottles",
+      "group": "actions",
+      "label_th": "คืนขวดเปล่า 10 ขวด",
+      "tone": "emerald",
+      "zone": "shared",
+      "src": "/assets/ui/actions/return-10-bottles.webp"
+    },
+    {
+      "id": "stock-inventory",
+      "group": "actions",
+      "label_th": "สต็อก / นับของ",
+      "tone": "purple",
+      "zone": "staff",
+      "src": "/assets/ui/actions/stock-inventory.webp"
+    },
+    {
+      "id": "jg01-brewing-pot",
+      "group": "actions",
+      "label_th": "สูตรต้ม JG01 มาตรฐาน",
+      "tone": "purple",
+      "zone": "staff",
+      "src": "/assets/ui/actions/jg01-brewing-pot.webp"
+    },
+    {
+      "id": "shift-lock",
+      "group": "actions",
+      "label_th": "ล็อกกะ / ตั้งค่าระบบ",
+      "tone": "slate",
+      "zone": "staff",
+      "src": "/assets/ui/actions/shift-lock.webp"
+    },
+    {
+      "id": "formula-red-1l",
+      "group": "categories",
+      "label_th": "หมวดสูตรแดง 1L",
+      "tone": "amber",
+      "zone": "shared",
+      "src": "/assets/ui/categories/formula-red-1l.webp"
+    },
+    {
+      "id": "formula-gold-1l",
+      "group": "categories",
+      "label_th": "หมวดสูตรเงิน/ออริจินัล 1L",
+      "tone": "amber",
+      "zone": "shared",
+      "src": "/assets/ui/categories/formula-gold-1l.webp"
+    },
+    {
+      "id": "herbal-signature-1l",
+      "group": "categories",
+      "label_th": "หมวดน้ำสมุนไพร 1L",
+      "tone": "amber",
+      "zone": "shared",
+      "src": "/assets/ui/categories/herbal-signature-1l.webp"
+    },
+    {
+      "id": "fresh-palm-sugar",
+      "group": "categories",
+      "label_th": "น้ำตาลสดแท้แช่เย็น",
+      "tone": "amber",
+      "zone": "shared",
+      "src": "/assets/ui/categories/fresh-palm-sugar.webp"
+    },
+    {
+      "id": "combo-3bottles",
+      "group": "categories",
+      "label_th": "ชุดคอมโบ 3 ขวด ส่งฟรี",
+      "tone": "gold",
+      "zone": "shared",
+      "src": "/assets/ui/categories/combo-3bottles.webp"
+    },
+    {
+      "id": "late-night-promo",
+      "group": "categories",
+      "label_th": "โปรโมชันรอบดึก",
+      "tone": "gold",
+      "zone": "shared",
+      "src": "/assets/ui/categories/late-night-promo.webp"
+    },
+    {
+      "id": "craft-flower",
+      "group": "categories",
+      "label_th": "หมวดดอกคัดเกรด",
+      "tone": "purple",
+      "zone": "shared",
+      "src": "/assets/ui/categories/craft-flower.webp"
+    },
+    {
+      "id": "jar-3g-bundle",
+      "group": "categories",
+      "label_th": "โปรโหล 3G คัดพิเศษ",
+      "tone": "purple",
+      "zone": "shared",
+      "src": "/assets/ui/categories/jar-3g-bundle.webp"
+    },
+    {
+      "id": "safe-vault",
+      "group": "wallets",
+      "label_th": "ตู้เซฟ / ปิดกะ",
+      "tone": "gold",
+      "zone": "staff",
+      "src": "/assets/ui/wallets/safe-vault.webp"
+    },
+    {
+      "id": "cash-drawer",
+      "group": "wallets",
+      "label_th": "เก๊ะเงินสด / เงินทอน",
+      "tone": "gold",
+      "zone": "staff",
+      "src": "/assets/ui/wallets/cash-drawer.webp"
+    },
+    {
+      "id": "promptpay-qr-mobile",
+      "group": "wallets",
+      "label_th": "โอนพร้อมเพย์ QR",
+      "tone": "cyan",
+      "zone": "shared",
+      "src": "/assets/ui/wallets/promptpay-qr-mobile.webp"
+    },
+    {
+      "id": "vip-crown-card",
+      "group": "badges",
+      "label_th": "บัตรสมาชิก VIP 10 แถม 1",
+      "tone": "gold",
+      "zone": "shared",
+      "src": "/assets/ui/badges/vip-crown-card.webp"
+    },
+    {
+      "id": "qr-verified-badge",
+      "group": "badges",
+      "label_th": "สลิปผ่าน AI OCR",
+      "tone": "cyan",
+      "zone": "shared",
+      "src": "/assets/ui/badges/qr-verified-badge.webp"
+    },
+    {
+      "id": "age-20plus-badge",
+      "group": "badges",
+      "label_th": "เฉพาะผู้มีอายุ 20+",
+      "tone": "coral",
+      "zone": "shared",
+      "src": "/assets/ui/badges/age-20plus-badge.webp"
+    },
+    {
+      "id": "free-1bottle-voucher",
+      "group": "badges",
+      "label_th": "บัตรแลกฟรี 1 ขวด",
+      "tone": "gold",
+      "zone": "member",
+      "src": "/assets/ui/badges/free-1bottle-voucher.webp"
+    }
+  ],
+  "opticalEffects": [
+    "/assets/fx/fx-amber-ice-caustic.webp",
+    "/assets/fx/fx-emerald-plasma-ring.webp",
+    "/assets/fx/fx-cyan-laser-prism.webp",
+    "/assets/fx/fx-gold-crown-foil-burst.webp",
+    "/assets/fx/fx-violet-prism-aura.webp",
+    "/assets/fx/fx-coral-alert-pulse.webp"
+  ]
+}

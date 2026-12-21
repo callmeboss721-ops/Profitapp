@@ -17,37 +17,44 @@ export interface Particle {
 }
 
 /** Trigger a 24K Gold & Emerald celebration burst at (x, y) viewport coordinates */
-export function triggerGoldCelebration(x?: number, y?: number, count = 42): void {
-  if (typeof window === 'undefined') return;
+export function triggerGoldCelebration(x?: number, y?: number, count = 58): void {
+  if (typeof window === 'undefined' || typeof document === 'undefined') return;
   if (window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) return;
 
   const canvas = document.createElement('canvas');
-  canvas.style.cssText = 'position:fixed;inset:0;width:100vw;height:100vh;pointer-events:none;z-index:9999;';
-  canvas.width = window.innerWidth;
-  canvas.height = window.innerHeight;
+  const width = window.innerWidth;
+  const height = window.innerHeight;
+  const pixelRatio = Math.min(window.devicePixelRatio || 1, 2);
+  canvas.setAttribute('aria-hidden', 'true');
+  canvas.style.cssText = 'position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:9999;';
+  canvas.width = Math.round(width * pixelRatio);
+  canvas.height = Math.round(height * pixelRatio);
   document.body.appendChild(canvas);
 
   const ctx = canvas.getContext('2d');
   if (!ctx) { canvas.remove(); return; }
+  ctx.scale(pixelRatio, pixelRatio);
 
-  const ox = x ?? window.innerWidth / 2;
-  const oy = y ?? window.innerHeight * 0.45;
+  const ox = x ?? width / 2;
+  const oy = y ?? height * 0.45;
   const palette = ['#f5e08e', '#d4af37', '#3fe0ff', '#44d895', '#ffffff'];
-
-  const particles: Particle[] = Array.from({ length: count }, () => {
+  const safeCount = Math.max(1, Math.min(Math.floor(count), 120));
+  const particles: Array<Particle & { shape: number }> = Array.from({ length: safeCount }, (_, index) => {
     const angle = Math.random() * Math.PI * 2;
-    const speed = 2.6 + Math.random() * 6.8;
+    const speed = 2.4 + Math.random() * 6.4;
+    const color = palette[Math.floor(Math.random() * palette.length)];
     return {
       x: ox,
       y: oy,
       vx: Math.cos(angle) * speed,
-      vy: Math.sin(angle) * speed - 2.6,
-      size: 3 + Math.random() * 4.5,
-      color: palette[Math.floor(Math.random() * palette.length)],
+      vy: Math.sin(angle) * speed - 2.2,
+      size: 2.5 + Math.random() * 4.5,
+      color,
       alpha: 1,
-      decay: 0.015 + Math.random() * 0.016,
+      decay: 0.012 + Math.random() * 0.008,
       rot: Math.random() * Math.PI,
-      vrot: (Math.random() - 0.5) * 0.25,
+      vrot: (Math.random() - 0.5) * 0.24,
+      shape: index % 4,
     };
   });
 
@@ -56,28 +63,42 @@ export function triggerGoldCelebration(x?: number, y?: number, count = 42): void
   }
 
   let rafId = 0;
-  const step = () => {
-    ctx.clearRect(0, 0, canvas.width, canvas.height);
+  let previousTime = 0;
+  const step = (now: number) => {
+    const delta = previousTime ? Math.min((now - previousTime) / 16.67, 2) : 1;
+    previousTime = now;
+    ctx.clearRect(0, 0, width, height);
     let alive = 0;
+
     for (const p of particles) {
-      p.x += p.vx;
-      p.y += p.vy;
-      p.vy += 0.18;
-      p.vx *= 0.985;
-      p.alpha -= p.decay;
-      p.rot += p.vrot;
+      p.x += p.vx * delta;
+      p.y += p.vy * delta;
+      p.vy += 0.16 * delta;
+      p.vx *= Math.pow(0.985, delta);
+      p.alpha -= p.decay * delta;
+      p.rot += p.vrot * delta;
       if (p.alpha <= 0) continue;
       alive++;
+
       ctx.save();
-      ctx.globalAlpha = Math.max(0, p.alpha);
+      ctx.globalAlpha = p.alpha;
       ctx.translate(p.x, p.y);
       ctx.rotate(p.rot);
       ctx.fillStyle = p.color;
-      ctx.shadowBlur = 10;
+      ctx.shadowBlur = p.shape === 3 ? 13 : 7;
       ctx.shadowColor = p.color;
-      ctx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size * 0.65);
+      if (p.shape === 0) {
+        ctx.beginPath();
+        ctx.arc(0, 0, p.size / 2, 0, Math.PI * 2);
+        ctx.fill();
+      } else if (p.shape === 3) {
+        ctx.fillRect(-p.size * 0.2, -p.size, p.size * 0.4, p.size * 2);
+      } else {
+        ctx.fillRect(-p.size / 2, -p.size / 2, p.shape === 1 ? p.size : p.size * 0.55, p.size * 0.68);
+      }
       ctx.restore();
     }
+
     if (alive > 0) rafId = requestAnimationFrame(step);
     else { cancelAnimationFrame(rafId); canvas.remove(); }
   };
