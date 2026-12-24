@@ -18,6 +18,8 @@ const DEFAULT_SETTINGS = {
   theme: "slate",
   ownerAliases: '',
   monthlySpendTarget: 0,
+  baseCurrency: 'THB',
+  portfolioAssets: [],
   profile: null,
   soundPrefs: { enabled: true, pack: 'crystal', volume: 0.65, haptics: true },
   quickPresets: [],
