@@ -36,6 +36,47 @@ import {
   BotSettingsPage,
 } from './screens/Phase3And4';
 
+const ROUTE_PAGES = {
+  '/summary': lazy(() => import('./screens/pages/SummaryPage')),
+  '/transactions': lazy(() => import('./screens/pages/TransactionsPage')),
+  '/categories': lazy(() => import('./screens/pages/CategoriesPage')),
+  '/goals': lazy(() => import('./screens/pages/GoalsPage')),
+  '/settings': lazy(() => import('./screens/pages/SettingsPage')),
+  '/analytics-reports': lazy(() => import('./screens/pages/AnalyticsPage')),
+  '/recurring-transactions': lazy(() => import('./screens/pages/RecurringPage')),
+  '/accounts-manager': lazy(() => import('./screens/pages/AccountsPage')),
+  '/assets-portfolio': lazy(() => import('./screens/pages/PortfolioPage')),
+};
+
+const ROUTE_TITLES = {
+  '/summary': 'แดชบอร์ดสรุป',
+  '/transactions': 'รายการธุรกรรม',
+  '/categories': 'การจัดการหมวดหมู่',
+  '/goals': 'เป้าหมายการออม',
+  '/settings': 'การตั้งค่าบัญชี',
+  '/analytics-reports': 'รายงานวิเคราะห์',
+  '/recurring-transactions': 'ปฏิทินกิจวัตร',
+  '/accounts-manager': 'สมุดบัญชีธนาคาร',
+  '/assets-portfolio': 'คลังสินทรัพย์',
+};
+
+const cleanPath = (p) => {
+  const path = String(p || '/').split('?')[0].replace(/\/+$/, '');
+  return path === '' ? '/' : path.toLowerCase();
+};
+
+const SUITE_LINKS = [
+  { path: '/summary', label: 'แดชบอร์ดสรุป', icon: 'nav-overview-chart' },
+  { path: '/transactions', label: 'รายการธุรกรรม', icon: 'nav-list-on' },
+  { path: '/categories', label: 'จัดการหมวดหมู่', icon: 'cat-misc-box' },
+  { path: '/goals', label: 'เป้าหมายการออม', icon: 'nav-goals-trophy' },
+  { path: '/analytics-reports', label: 'รายงานวิเคราะห์', icon: 'stat-cashflow-bars' },
+  { path: '/recurring-transactions', label: 'ปฏิทินกิจวัตร', icon: 'menu-recurring' },
+  { path: '/accounts-manager', label: 'สมุดบัญชี', icon: 'menu-wallets' },
+  { path: '/assets-portfolio', label: 'คลังสินทรัพย์', icon: 'menu-budget-target' },
+  { path: '/settings', label: 'ตั้งค่าบัญชี', icon: 'menu-display' },
+];
+
 const TABS = [
   { id: 'today', label: 'วันนี้', icon: 'nav-overview-chart' },
   { id: 'transactions', label: 'รายการ', icon: 'nav-portfolio-emerald' },
@@ -68,6 +109,33 @@ export default function App() {
   const [quickAdd, setQuickAdd] = useState(null);
   const [budgetOpen, setBudgetOpen] = useState(false);
   const [rulesOpen, setRulesOpen] = useState(false);
+  const [route, setRoute] = useState(() => (typeof window === 'undefined' ? '/' : cleanPath(window.location.pathname)));
+  const baseTitleRef = useRef(null);
+
+  useEffect(() => {
+    const onPop = () => setRoute(cleanPath(window.location.pathname));
+    window.addEventListener('popstate', onPop);
+    return () => window.removeEventListener('popstate', onPop);
+  }, []);
+
+  useEffect(() => {
+    if (baseTitleRef.current == null) baseTitleRef.current = document.title;
+    const label = ROUTE_TITLES[route];
+    document.title = label ? `${label} · CE Money Tracker Pro` : baseTitleRef.current;
+  }, [route]);
+
+  const goRoute = (path) => {
+    const next = cleanPath(path);
+    if (next === route) return;
+    window.history.pushState({}, '', next);
+    setRoute(next);
+    window.scrollTo(0, 0);
+  };
+
+  const closeRoute = () => {
+    if (cleanPath(window.location.pathname) !== '/') window.history.pushState({}, '', '/');
+    setRoute('/');
+  };
 
   const switchTab = (nextTab) => {
     scrollPosRef.current[tab] = window.scrollY || 0;
@@ -126,6 +194,7 @@ export default function App() {
   const LEGACY_SCREENS = { life: 'จัดการชีวิต', summary: 'บัญชี & เป้าหมาย', goals: 'เป้าหมาย & หนี้สิน', account: 'เมนูเดิม' };
 
   const go = (where) => {
+    if (typeof where === 'string' && where.startsWith('/')) return goRoute(where);
     if (OVERLAY_PAGES.has(where)) setPage(where);
     else if (where === 'budgets') setBudgetOpen(true);
     else if (LEGACY_SCREENS[where]) setLegacy(where);
@@ -178,6 +247,40 @@ export default function App() {
       </button>
     );
   };
+
+  const RoutePage = ROUTE_PAGES[route];
+  if (RoutePage) {
+    return (
+      <div className="app">
+        <Suspense
+          fallback={
+            <div className="pg-route-loading">
+              <CeLoader tier="soft" />
+              <span className="pg-eyebrow">{ROUTE_TITLES[route]}</span>
+            </div>
+          }
+        >
+          <RoutePage onBack={closeRoute} go={goRoute} openTx={openTx} />
+        </Suspense>
+        {txView && (
+          <TxDetail
+            tx={txView}
+            onClose={() => setTxView(null)}
+            onEdit={() => { setTxForm(txView); setTxView(null); }}
+          />
+        )}
+        {txForm && (
+          <TxForm
+            initial={txForm.id ? txForm : null}
+            defaultType={txForm.defaultType}
+            onClose={() => setTxForm(null)}
+            onAddWallet={() => setWalletForm(true)}
+          />
+        )}
+        {walletForm && <WalletForm onClose={() => setWalletForm(false)} />}
+      </div>
+    );
+  }
 
   return (
     <div className="app">
@@ -257,6 +360,7 @@ export default function App() {
           <CommandMenuSheet
             onClose={() => setAppMenu(false)}
             go={(dest) => { setAppMenu(false); go(dest); }}
+            navigate={(path) => { setAppMenu(false); goRoute(path); }}
             openQuickAdd={(tp) => { setAppMenu(false); openQuickAdd(tp); }}
             openBatchSlips={() => { setAppMenu(false); setBatchSlips(true); }}
             openProfileStudio={() => { setAppMenu(false); setProfileStudio(true); }}
@@ -386,7 +490,7 @@ function NotificationsSheet({ onClose }) {
 }
 
 /** Grouped shortcuts for everything that is not one of the five main tabs. */
-function CommandMenuSheet({ onClose, go, openQuickAdd, openBatchSlips, openProfileStudio, openSoundStudio, openRunway, openExecutiveBrief, openCloudHub, openRules, openSearch }) {
+function CommandMenuSheet({ onClose, go, navigate, openQuickAdd, openBatchSlips, openProfileStudio, openSoundStudio, openRunway, openExecutiveBrief, openCloudHub, openRules, openSearch }) {
   const { activeWallets, activeBudgets, activeLifeTasks, settings, updateSettings } = useStore();
   const pendingTasks = activeLifeTasks.filter((t) => t.status !== 'done').length;
   const isDark = settings.theme !== 'daylight';
@@ -402,6 +506,24 @@ function CommandMenuSheet({ onClose, go, openQuickAdd, openBatchSlips, openProfi
           <button type="button" className="c-btn c-btn-soft" onClick={() => openQuickAdd('income')}>
             + รายรับ
           </button>
+        </div>
+
+        <div className="pg-section" style={{ gap: 8 }}>
+          <div className="pg-sec-head">
+            <h2 className="pg-sec-title">
+              <Menu26Icon name="nav-ai-robot" size={26} />
+              <span>ชุดหน้าสรุป &amp; วางแผน</span>
+            </h2>
+            <span className="pg-count">9 หน้า</span>
+          </div>
+          <div className="pg-menu-grid">
+            {SUITE_LINKS.map((l) => (
+              <button key={l.path} type="button" className="pg-menu-item" onClick={() => navigate(l.path)}>
+                <Menu26Icon name={l.icon} size={34} />
+                <span>{l.label}</span>
+              </button>
+            ))}
+          </div>
         </div>
 
         <div className="inset-group">

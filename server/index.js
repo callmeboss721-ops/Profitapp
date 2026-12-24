@@ -1680,6 +1680,20 @@ async function handleApi(req, res, url) {
     return sendJson(res, 200, { ok: true });
   }
 
+  // Settings
+
+  // Assets Portfolio (/assets-portfolio): user-entered holdings, bounded in size and numeric range.
+  const sanitizePortfolioAssets = (list) =>
+    list.slice(0, 60).map((a) => ({
+      id: String(a?.id || uid()).slice(0, 48),
+      symbol: String(a?.symbol || '').toUpperCase().replace(/[^A-Z0-9.]/g, '').slice(0, 12),
+      name: String(a?.name || '').slice(0, 60),
+      kind: ['stock', 'crypto', 'gold', 'fund', 'other'].includes(a?.kind) ? a.kind : 'other',
+      qty: Math.max(0, Math.min(1e12, Number(a?.qty) || 0)),
+      avgCost: Math.max(0, Math.min(1e12, Number(a?.avgCost) || 0)),
+      price: Math.max(0, Math.min(1e12, Number(a?.price) || 0)),
+    }));
+
   // Settings (hideBalance, yearFormat, theme, fxRates, trackedSources, ownerAliases, geminiApiKey, profile, soundPrefs, monthlySpendTarget, quickPresets)
   if (pathname === '/api/settings' && req.method === 'PUT') {
     const body = await readJson(req);
@@ -1881,6 +1895,8 @@ async function handleApi(req, res, url) {
       ...(sanitizedCloudIntegrations ? { cloudIntegrations: sanitizedCloudIntegrations } : {}),
       ...(sanitizedManifestState ? { manifestState: sanitizedManifestState } : {}),
       ...(sanitizedDebtTrackers !== undefined ? { debtTrackers: sanitizedDebtTrackers } : {}),
+      ...(['THB', 'USD', 'USDT', 'EUR', 'GBP', 'JPY'].includes(body.baseCurrency) ? { baseCurrency: body.baseCurrency } : {}),
+      ...(Array.isArray(body.portfolioAssets) ? { portfolioAssets: sanitizePortfolioAssets(body.portfolioAssets) } : {}),
     };
     const nextUsdt = next.fxRates?.USDT > 0 ? Number(next.fxRates.USDT) : Number(row?.usdt_rate || 34.5);
     db.prepare('UPDATE users SET settings_json = ?, usdt_rate = ?, updated_at = ? WHERE id = ?').run(
