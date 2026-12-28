@@ -20,19 +20,20 @@ const PRESETS = [
 
 const todayStr = () => new Date().toISOString().slice(0, 10);
 
-function RecurringSheet({ initial, onClose }) {
+function RecurringSheet({ initial, preset, onClose }) {
   const { saveRecurring, categories, activeWallets } = useStore();
   const { toast } = useUi();
   const cats = categories.filter((c) => !c.deletedAt);
+  const seed = initial || preset;
   const [draft, setDraft] = useState(() => ({
-    type: initial?.type || 'expense',
-    amount: initial?.amount ?? '',
-    currency: initial?.currency || 'THB',
-    categoryId: initial?.categoryId || '',
-    walletId: initial?.walletId || activeWallets[0]?.id || '',
-    frequency: initial?.frequency || 'monthly',
-    nextRunDate: initial?.nextRunDate || todayStr(),
-    note: initial?.note || '',
+    type: seed?.type || 'expense',
+    amount: seed?.amount ?? '',
+    currency: seed?.currency || 'THB',
+    categoryId: seed?.categoryId || '',
+    walletId: seed?.walletId || activeWallets[0]?.id || '',
+    frequency: seed?.frequency || 'monthly',
+    nextRunDate: seed?.nextRunDate || todayStr(),
+    note: seed?.note || '',
   }));
   const [saving, setSaving] = useState(false);
   const set = (patch) => setDraft((d) => ({ ...d, ...patch }));
@@ -60,7 +61,14 @@ function RecurringSheet({ initial, onClose }) {
         note: draft.note.trim().slice(0, 80),
         active: initial ? initial.active !== false : true,
       });
-      toast(initial ? 'บันทึกการแก้ไขรายการประจำแล้ว' : 'เพิ่มรายการประจำแล้ว');
+      const runsOnSave = !initial && draft.nextRunDate <= todayStr();
+      toast(
+        initial
+          ? 'บันทึกการแก้ไขรายการประจำแล้ว'
+          : runsOnSave
+            ? 'เพิ่มรายการประจำและบันทึกยอดงวดนี้แล้ว'
+            : 'เพิ่มรายการประจำแล้ว',
+      );
       onClose();
     } catch (err) {
       toast(err?.message || 'บันทึกรายการประจำไม่สำเร็จ');
@@ -137,11 +145,12 @@ function RecurringSheet({ initial, onClose }) {
 }
 
 export default function RecurringPage({ onBack }) {
-  const { activeRecurring, categories, saveRecurring, deleteRecurring, runRecurringNow } = useStore();
+  const { activeRecurring, categories, activeWallets, saveRecurring, deleteRecurring, runRecurringNow } = useStore();
   const { confirm, toast } = useUi();
   const { money, fxMap, settings } = useLedger();
   const [editing, setEditing] = useState(null);
   const [creating, setCreating] = useState(false);
+  const [preset, setPreset] = useState(null);
   const [busyId, setBusyId] = useState(null);
 
   const cats = categories.filter((c) => !c.deletedAt);
@@ -197,19 +206,17 @@ export default function RecurringPage({ onBack }) {
     toast('ลบรายการประจำแล้ว');
   };
 
-  const addPreset = async (p) => {
-    await saveRecurring({
+  const addPreset = (p) => {
+    setPreset({
       type: p.type,
       amount: p.amount,
       currency: 'THB',
       categoryId: p.categoryId,
-      walletId: '',
+      walletId: activeWallets[0]?.id || '',
       frequency: 'monthly',
       nextRunDate: todayKey,
       note: p.note,
-      active: true,
     });
-    toast(`เพิ่ม "${p.note}" เป็นรายการประจำแล้ว`);
   };
 
   return (
@@ -317,6 +324,7 @@ export default function RecurringPage({ onBack }) {
       )}
 
       {creating && <RecurringSheet onClose={() => setCreating(false)} />}
+      {preset && <RecurringSheet preset={preset} onClose={() => setPreset(null)} />}
       {editing && <RecurringSheet initial={editing} onClose={() => setEditing(null)} />}
     </PageShell>
   );
