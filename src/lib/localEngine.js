@@ -178,6 +178,15 @@ function advanceDateStr(ymd, freq) {
   return `${dt.getFullYear()}-${String(dt.getMonth() + 1).padStart(2, '0')}-${String(dt.getDate()).padStart(2, '0')}`;
 }
 
+function resolveRecurringWalletId(st, r) {
+  if (r.walletId && st.wallets.some((w) => w.id === r.walletId && !w.deletedAt)) return r.walletId;
+  const cur = r.currency === 'USDT' ? 'USDT' : 'THB';
+  const fallback =
+    st.wallets.find((w) => !w.deletedAt && (w.currency || 'THB') === cur) ||
+    st.wallets.find((w) => !w.deletedAt);
+  return fallback?.id || r.walletId || 'w-cash-default';
+}
+
 function runDueRecurringLocal(st) {
   const d = new Date();
   const today = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
@@ -202,7 +211,7 @@ function runDueRecurringLocal(st) {
         fxRate: fx,
         amountTHB: amtThb,
         categoryId: r.categoryId || 'exp-other',
-        walletId: r.walletId,
+        walletId: resolveRecurringWalletId(st, r),
         toWalletId: r.toWalletId || null,
         toAmount: r.type === 'transfer' ? r.amount : null,
         fee: 0,
@@ -543,7 +552,7 @@ export const localEngine = {
       fxRate: fx,
       amountTHB: r.currency === 'THB' ? round2(r.amount) : round2(r.amount * fx),
       categoryId: r.categoryId || 'exp-other',
-      walletId: r.walletId,
+      walletId: resolveRecurringWalletId(st, r),
       toWalletId: r.toWalletId || null,
       toAmount: r.type === 'transfer' ? r.amount : null,
       fee: 0,
